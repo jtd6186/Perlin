@@ -18,7 +18,7 @@ public class MyPanel extends JPanel implements ActionListener, KeyListener ,Mous
     int panelS = 400;
     int PANEL_WIDTH = panelS;
     int PANEL_HEIGHT = panelS;
-    int rows = 10;
+    int rows = 2;
     int cols = rows;
     double repeat = 1;
     double layers = 6;
@@ -66,6 +66,25 @@ public class MyPanel extends JPanel implements ActionListener, KeyListener ,Mous
     public void paint(Graphics g) {
         super.paint(g);
         Graphics2D g2d = (Graphics2D) g;
+        //drawTerrainImage(g2d);
+        drawTerrainColor(g2d);
+        //drawRays(g2d);
+
+    }
+
+    private void drawTerrainColor(Graphics2D g2d) {
+        for(int i = 0; i < PANEL_WIDTH; i++) {
+            for(int j = 0; j < PANEL_HEIGHT; j++) {
+                double noise = (map(grid[i][j])*7);
+                int idx = (int) noise;
+                Color pixel = rainbow(noise/2);
+                g2d.setColor(pixel);
+                g2d.fillRect(i, j, 1, 1);
+            }
+        }
+    }
+
+    private void drawTerrainImage(Graphics2D g2d) {
         for(int i = 0; i < PANEL_WIDTH; i++) {
             for(int j = 0; j < PANEL_HEIGHT; j++) {
                 double noise = (map(grid[i][j])*7);
@@ -79,13 +98,15 @@ public class MyPanel extends JPanel implements ActionListener, KeyListener ,Mous
                 g2d.fillRect(i, j, 1, 1);
             }
         }
+    }
+
+    private void drawRays(Graphics2D g2d) {
         g2d.setColor(Color.WHITE);
         for(int i = 0 ; i < rows+1;i ++) {
             for(int j = 0 ; j < cols+1;j ++) {
                 g2d.drawLine((int) (scaleX*i), (int) (scaleY*j), (int) (10*rays[i][j].x+scaleX*i), (int) (10*rays[i][j].y+scaleY*j));
             }
         }
-
     }
 
     @Override
